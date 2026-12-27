@@ -25,3 +25,7 @@ def home():
         "documentation": "/docs",
         "health": "/health",
     }
+
+from app.api.documents import router as documents_router
+
+app.include_router(documents_router)
