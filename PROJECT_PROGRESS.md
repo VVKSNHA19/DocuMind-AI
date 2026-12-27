@@ -93,3 +93,24 @@ Started: 27 December 2026
 - AWS resources provisioned: None
 - Phase 0 status: Completed
 - Next phase: AWS account, security and budget
+
+## Phase 1 - AWS CLI installation evidence
+
+- Verification date: 27 December 2026
+- [x] AWS CLI v2 installed
+- [x] AWS CLI version 2.44.8 verified
+- [x] Amazon installer signature validated
+- [x] Current-user installation verified
+- [x] DocuMind Python 3.12.10 isolation preserved
+- [x] ClinicalCode AI containers remain running
+- [ ] AWS account verified
+- [ ] Root account MFA verified
+- [ ] Secure IAM authentication configured
+- [ ] AWS region selected
+- [ ] AWS budget approved
+- [ ] Billing alerts configured
+- [ ] Bedrock model availability verified
+- [ ] AWS authentication smoke test completed
+
+Cloud resources provisioned: None
+Phase 1 status: In progress
