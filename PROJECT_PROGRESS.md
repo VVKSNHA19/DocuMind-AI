@@ -201,3 +201,45 @@ Approved cloud expenditure: INR 0
 - ClinicalCode AI: Running
 - Phase 2 status: In progress
 
+
+## Batch 2.5 - Intelligent Document Processing
+
+Verification date: 27 December 2026
+
+- [x] TXT document extraction
+- [x] DOCX document extraction
+- [x] PDF blank-page and OCR requirement detection
+- [x] SHA-256 document identification
+- [x] Overlapping character-based chunking
+- [x] Deterministic chunk identifiers
+- [x] FastAPI document upload endpoint
+- [x] Maximum upload size validation
+- [x] Unsupported file validation
+- [x] Swagger upload smoke test: HTTP 200
+- [x] Automated tests: 18 passed
+- [x] Dependency integrity verified
+- [x] ClinicalCode AI containers remain running
+
+### Verified results
+
+- Total tests: 18
+- Failed tests: 0
+- Test pass rate: 100 percent
+- Test execution time: 2.26 seconds
+- Chunk size: 800 characters
+- Chunk overlap: 100 characters
+- Maximum upload size: 20 MB
+- AWS mode: mock
+- AWS resources provisioned in this batch: None
+- API port: 8002
+
+### Remaining limitations
+
+- Actual OCR execution pending
+- PDF text extraction test coverage pending
+- Semantic chunking pending
+- Persistent document storage pending
+- Cloud integrations pending
+
+Batch 2.5 status: Completed
+Next batch: 2.6 - Mock AWS S3, Textract and Bedrock
