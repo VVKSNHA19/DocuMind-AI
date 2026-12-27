@@ -1,3 +1,6 @@
+from app.cache.redis_cache import get_cache
+from app.cache.cache_aside import get_or_load
+
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -151,49 +154,67 @@ def list_documents(
 def retrieve_document(
     document_id: str,
     db=Depends(get_db),
+    cache=Depends(get_cache),
 ):
-    repo = DocumentRepository(db)
-    record = repo.get_document(document_id)
+    def loader():
+        repo = DocumentRepository(db)
+        record = repo.get_document(document_id)
 
-    if record is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Document not found",
-        )
+        if record is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Document not found",
+            )
 
-    return serialize_document(record)
+        return serialize_document(record)
+
+    return get_or_load(
+        cache,
+        f"document:metadata:{document_id}",
+        loader,
+        ttl=300,
+    )
 
 
 @router.get("/{document_id}/chunks")
 def retrieve_document_chunks(
     document_id: str,
     db=Depends(get_db),
+    cache=Depends(get_cache),
 ):
-    repo = DocumentRepository(db)
+    def loader():
+        repo = DocumentRepository(db)
 
-    if not repo.document_exists(document_id):
-        raise HTTPException(
-            status_code=404,
-            detail="Document not found",
-        )
+        if not repo.document_exists(document_id):
+            raise HTTPException(
+                status_code=404,
+                detail="Document not found",
+            )
 
-    chunks = repo.get_chunks(document_id)
+        chunks = repo.get_chunks(document_id)
 
-    return {
-        "document_id": document_id,
-        "chunk_count": len(chunks),
-        "chunks": [
-            {
-                "chunk_id": chunk.chunk_id,
-                "document_id": chunk.document_id,
-                "chunk_index": chunk.chunk_index,
-                "filename": chunk.filename,
-                "page": chunk.page,
-                "text": chunk.text,
-                "start_offset": chunk.start_offset,
-                "end_offset": chunk.end_offset,
-                "character_count": chunk.character_count,
-            }
-            for chunk in chunks
-        ],
-    }
+        return {
+            "document_id": document_id,
+            "chunk_count": len(chunks),
+            "chunks": [
+                {
+                    "chunk_id": chunk.chunk_id,
+                    "document_id": chunk.document_id,
+                    "chunk_index": chunk.chunk_index,
+                    "filename": chunk.filename,
+                    "page": chunk.page,
+                    "text": chunk.text,
+                    "start_offset": chunk.start_offset,
+                    "end_offset": chunk.end_offset,
+                    "character_count": chunk.character_count,
+                }
+                for chunk in chunks
+            ],
+        }
+
+    return get_or_load(
+        cache,
+        f"document:chunks:{document_id}",
+        loader,
+        ttl=300,
+    )

@@ -94,3 +94,31 @@ def override_document_database(request):
     finally:
         app.dependency_overrides.clear()
         app.dependency_overrides.update(previous_overrides)
+
+# Isolated cache dependency for automated tests
+from app.cache.redis_cache import get_cache
+from app.cache.memory_cache import MemoryCache
+
+
+@pytest.fixture(autouse=True)
+def isolated_document_cache():
+    cache = MemoryCache()
+
+    missing = object()
+    previous = app.dependency_overrides.get(
+        get_cache, missing
+    )
+
+    app.dependency_overrides[get_cache] = lambda: cache
+
+    try:
+        yield cache
+    finally:
+        cache.close()
+
+        if previous is missing:
+            app.dependency_overrides.pop(
+                get_cache, None
+            )
+        else:
+            app.dependency_overrides[get_cache] = previous
