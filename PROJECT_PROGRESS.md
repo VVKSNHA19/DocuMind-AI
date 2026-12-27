@@ -1,0 +1,78 @@
+﻿# DocuMind AI - Project Progress Tracker
+
+Developer: Vivek Sinha
+Started: 27 December 2026
+
+## Project isolation
+
+- Root: E:\Partition_Tools\DocuMind-AI
+- Python: 3.12.10
+- Virtual environment: .venv
+- Git branch: main
+- Docker Compose project: documind-ai
+- API port: 8002
+- Streamlit port: 8503
+- PostgreSQL port: 5434
+- Redis port: 6381
+
+## Phase 0 verification
+
+- [x] Windows environment checked
+- [x] Python 3.12 verified
+- [x] Docker and Compose checked
+- [x] Disk space checked
+- [x] Port availability checked
+- [x] Independent project directory created
+- [x] Independent virtual environment created
+- [x] Python isolation verified
+- [x] ClinicalCode AI containers remain running
+- [x] Pip upgrade verified
+- [x] Git repository verified
+- [x] Gitignore verified
+- [x] Dockerignore verified
+- [x] Environment template verified
+- [ ] Initial Git commit completed
+
+## Development roadmap
+
+- [ ] Phase 00 - Environment and isolation
+- [ ] Phase 01 - AWS security and budget
+- [ ] Phase 02 - Dataset preparation
+- [ ] Phase 03 - FastAPI foundation
+- [ ] Phase 04 - Amazon S3
+- [ ] Phase 05 - Textract and extraction
+- [ ] Phase 06 - Amazon Bedrock
+- [ ] Phase 07 - Pinecone
+- [ ] Phase 08 - Hybrid retrieval and reranking
+- [ ] Phase 09 - Multimodal RAG
+- [ ] Phase 10 - Grounded RAG and citations
+- [ ] Phase 11 - Security and reliability
+- [ ] Phase 12 - Langfuse observability
+- [ ] Phase 13 - RAGAS evaluation
+- [ ] Phase 14 - Streamlit frontend
+- [ ] Phase 15 - Automated testing
+- [ ] Phase 16 - Docker Compose
+- [ ] Phase 17 - GitHub and CI/CD
+- [ ] Phase 18 - AWS ECR and ECS deployment
+- [ ] Phase 19 - Optional Terraform
+- [ ] Phase 20 - Final verification
+- [ ] Phase 21 - Professional README
+- [ ] Phase 22 - OBS demonstration
+- [ ] Phase 23 - LinkedIn publication
+- [ ] Phase 24 - ATS resume optimisation
+- [ ] Phase 25 - Interview preparation
+- [ ] Phase 26 - Cloud cleanup and billing review
+
+## Cloud expenditure
+
+- Approved cloud expenditure: None
+- AWS resources provisioned: None
+- Cloud charges incurred by project setup: None
+
+## Known limitations
+
+- AWS CLI not yet installed.
+- Cloud services not configured.
+- Application dependencies not installed.
+- Existing projects must remain unaffected.
+
