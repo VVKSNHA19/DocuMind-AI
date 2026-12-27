@@ -33,3 +33,7 @@ app.include_router(documents_router)
 from app.api.aws import router as aws_router
 
 app.include_router(aws_router)
+
+from app.documind_next.api import router as intelligence_router, api_key_guard
+app.include_router(intelligence_router)
+app.middleware("http")(api_key_guard)

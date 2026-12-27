@@ -1,4 +1,4 @@
-﻿import pytest
+import pytest
 
 from dotenv import dotenv_values
 from sqlalchemy import create_engine, text
@@ -75,7 +75,7 @@ def db_session(test_engine):
 
 @pytest.fixture(autouse=True)
 def override_document_database(request):
-    if request.node.path.name != "test_documents.py":
+    if request.node.path.name not in {"test_documents.py", "test_persistent_api.py"}:
         yield
         return
 
