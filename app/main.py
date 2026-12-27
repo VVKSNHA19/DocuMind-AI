@@ -29,3 +29,7 @@ def home():
 from app.api.documents import router as documents_router
 
 app.include_router(documents_router)
+
+from app.api.aws import router as aws_router
+
+app.include_router(aws_router)
