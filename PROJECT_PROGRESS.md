@@ -114,3 +114,31 @@ Started: 27 December 2026
 
 Cloud resources provisioned: None
 Phase 1 status: In progress
+
+## AWS activation dependency - 27 December 2026
+
+- [x] AWS account created
+- [x] AWS Free plan confirmed
+- [x] USD 100 credits verified
+- [x] Free plan expiry: 27 June 2027
+- [x] Mumbai region selected: ap-south-1
+- [ ] Full AWS service activation verified
+- [ ] Root MFA configured
+- [ ] Secure IAM authentication configured
+- [ ] Billing and budget alerts configured
+- [ ] AWS CLI authentication tested
+
+Current blocker:
+AWS Security Credentials redirects to the
+incomplete account setup page.
+
+Development decision:
+Continue local application development using
+mock AWS integrations while activation is pending.
+
+Cloud resource expenditure approved: INR 0
+Cloud resource provisioning: Not authorized
+
+Phase 1 status: In progress - activation pending
+Phase 2 status: Starting local development
+
