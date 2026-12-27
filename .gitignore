@@ -41,7 +41,7 @@ htmlcov/
 
 # Model caches
 .cache/
-models/
+/models/
 
 # Terraform sensitive files
 .terraform/
