@@ -59,8 +59,8 @@ def _pinecone(cfg):
 
 
 def index_chunks(chunks, cfg):
-    if cfg.vectors != "pinecone" or cfg.embedding != "bedrock":
-        raise ValueError("Use Bedrock embeddings with the dedicated Pinecone index")
+    if cfg.vectors != "pinecone" or cfg.embedding not in {"bedrock", "ollama"}:
+        raise ValueError("Use Bedrock or Ollama embeddings with a compatible dedicated Pinecone index")
     remote_allowed()
     index = _pinecone(cfg)
     total = 0
@@ -80,8 +80,8 @@ def dense(query, chunks, cfg, limit):
     if not chunks:
         return []
     if cfg.vectors == "pinecone":
-        if cfg.embedding != "bedrock":
-            raise ValueError("Pinecone requires the selected Bedrock embedding provider")
+        if cfg.embedding not in {"bedrock", "ollama"}:
+            raise ValueError("Pinecone requires Bedrock or Ollama semantic embeddings")
         if len({c.document_id for c in chunks}) > 1000:
             raise ValueError("Pinecone filter too large")
         result = _pinecone(cfg).query(

@@ -23,7 +23,10 @@ def validate_image(data):
 
 
 def image_text(data, fmt, fixture, cfg):
-    if cfg.ocr == "textract":
+    if cfg.ocr == "tesseract":
+        from .local_ocr import ocr_image
+        text = ocr_image(data)
+    elif cfg.ocr == "textract":
         remote_allowed()
         import boto3
         result = boto3.client("textract", region_name=cfg.region).detect_document_text(Document={"Bytes": data})

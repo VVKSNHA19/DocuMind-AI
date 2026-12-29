@@ -36,6 +36,13 @@ def embed(text, cfg):
             digest = hashlib.blake2b(word.encode(), digest_size=16).digest()
             idx = int.from_bytes(digest[:8], "big") % cfg.dimensions
             v[idx] += (1 if digest[8] % 2 else -1) * (1 + math.log(count))
+    elif cfg.embedding == "ollama":
+        from .ollama_client import ollama_post
+        result = ollama_post("/api/embed", {
+            "model": "nomic-embed-text",
+            "input": text
+        })
+        v = result["embeddings"][0]
     elif cfg.embedding == "sentence-transformer":
         v = _encoder(cfg.local_embedding_model).encode(text, normalize_embeddings=True).tolist()
     elif cfg.embedding == "bedrock":

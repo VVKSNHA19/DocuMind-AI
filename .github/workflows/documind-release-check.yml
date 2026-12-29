@@ -1,0 +1,37 @@
+name: DocuMind release candidate checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: documind-release-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DOCUMIND_ALLOW_REMOTE_CALLS: "NO"
+      ENABLE_CLOUD_SERVICES: "false"
+      ENABLE_CLOUD_TESTS: "false"
+      AWS_EC2_METADATA_DISABLED: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: History and staged-path credential checks
+        run: python scripts/documind_git_safety.py
+      - name: Install and audit dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt pip-audit
+          python -m pip check
+          python -m pip_audit
+      - name: Build Linux release candidate without publishing
+        run: |
+          docker build -f Dockerfile.documind --build-arg INCLUDE_REMOTE=1 -t documind-ai:ci-local .
+          test "$(docker run --rm --entrypoint python documind-ai:ci-local -c 'import os; print(os.getuid())')" != 0
+          docker run --rm --entrypoint python documind-ai:ci-local -c 'import boto3,pinecone,langfuse; print("Provider SDK imports OK")'

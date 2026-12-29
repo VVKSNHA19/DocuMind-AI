@@ -1,0 +1,39 @@
+# Overlay: use WITH infrastructure/compose.local.yml, same project/network.
+services:
+  api:
+    image: documind-ai:local
+    build:
+      context: ..
+      dockerfile: Dockerfile.documind
+    environment:
+      DATABASE_URL: "postgresql+psycopg://${POSTGRES_USER:?POSTGRES_USER required}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD required}@postgres:5432/${POSTGRES_DB:?POSTGRES_DB required}"
+      REDIS_URL: redis://redis:6379/0
+      DOCUMIND_ALLOW_REMOTE_CALLS: "NO"
+      AWS_MODE: mock
+    ports:
+      - "127.0.0.1:8002:8002"
+    volumes:
+      - app_storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  dashboard:
+    image: documind-ai:local
+    command: ["python", "-m", "streamlit", "run", "dashboard/documind_app.py", "--server.address", "0.0.0.0", "--server.port", "8503", "--server.headless", "true"]
+    environment:
+      DOCUMIND_API_URL: http://api:8002
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    ports:
+      - "127.0.0.1:8503:8503"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  app_storage:

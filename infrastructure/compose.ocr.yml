@@ -1,0 +1,6 @@
+# Use after compose.local.yml, compose.application.yml and compose.ollama.yml.
+services:
+  api:
+    environment:
+      DOCUMIND_OCR: "tesseract"
+      DOCUMIND_ALLOW_REMOTE_CALLS: "NO"

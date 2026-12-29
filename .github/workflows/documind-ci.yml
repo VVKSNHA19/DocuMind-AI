@@ -1,0 +1,48 @@
+name: DocuMind CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: documind
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: documind
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U documind -d documind"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DOCUMIND_ALLOW_REMOTE_CALLS: "NO"
+      AWS_EC2_METADATA_DISABLED: "true"
+      DOCUMIND_EMBEDDINGS: hash
+      DOCUMIND_VECTORS: local
+      DOCUMIND_GENERATION: extractive
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng poppler-utils fonts-dejavu-core
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Prepare isolated test database
+        run: |
+          mkdir -p infrastructure
+          printf 'POSTGRES_USER=documind\nPOSTGRES_PASSWORD=ci-only-password\nPOSTGRES_DB=documind\n' > infrastructure/.env.local
+          python - <<'PY'
+          import psycopg
+          with psycopg.connect(host="127.0.0.1",port=5434,user="documind",password="ci-only-password",dbname="documind",autocommit=True) as conn:
+              conn.execute("CREATE DATABASE documind_test")
+          PY
+      - run: python -m pip check
+      - run: python -m pytest -q --basetemp "${{ runner.temp }}/documind-pytest"

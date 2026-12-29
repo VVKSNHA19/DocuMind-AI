@@ -28,6 +28,7 @@ class Config:
     def embedding_id(self):
         return {
             "hash": "hash-token-v1",
+            "ollama": "nomic-embed-text",
             "bedrock": "amazon.titan-embed-text-v2:0",
             "sentence-transformer": self.local_embedding_model,
         }[self.embedding]
@@ -69,16 +70,18 @@ def settings():
         local_embedding_model=env("DOCUMIND_LOCAL_EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2"),
         local_rerank_model=env("DOCUMIND_LOCAL_RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2"),
     )
-    choices = [(c.embedding, {"hash", "bedrock", "sentence-transformer"}),
+    choices = [(c.embedding, {"hash", "bedrock", "sentence-transformer", "ollama"}),
                (c.vectors, {"local", "pinecone"}),
-               (c.generation, {"extractive", "bedrock"}),
-               (c.ocr, {"fixture", "textract"}),
+               (c.generation, {"extractive", "bedrock", "ollama"}),
+               (c.ocr, {"fixture", "textract", "tesseract"}),
                (c.storage, {"local", "s3"}),
                (c.rerank, {"lexical", "cross-encoder"})]
     if any(value not in allowed for value, allowed in choices):
         raise RuntimeError("Invalid DocuMind provider configuration")
     if not 1 <= c.max_chunks <= 10000 or not 1 <= c.dimensions <= 4096:
         raise RuntimeError("Invalid corpus limit or vector dimension")
+    if c.embedding == "ollama" and c.dimensions != 768:
+        raise RuntimeError("Nomic requires 768 dimensions")
     if c.embedding == "bedrock" and c.dimensions not in {256, 512, 1024}:
         raise RuntimeError("Titan V2 requires 256, 512 or 1024 dimensions")
     if c.embedding == "sentence-transformer" and c.dimensions != 384 and c.local_embedding_model == "sentence-transformers/all-MiniLM-L6-v2":

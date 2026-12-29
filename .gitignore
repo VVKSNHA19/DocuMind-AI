@@ -61,3 +61,6 @@ dist/
 *.egg-info/
 
 infrastructure/.env.local
+# DocuMind final local verification
+/.pytest-tmp/
+/.venv-ragas/

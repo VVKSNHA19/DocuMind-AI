@@ -35,3 +35,14 @@ models
 *.tfvars
 .vscode
 .idea
+
+# DocuMind continuation: nested secret files
+**/.env
+**/.env.*
+**/secrets.toml
+**/*.pem
+**/*.key
+!app/models/
+!app/models/**
+.pytest-tmp
+.venv-ragas

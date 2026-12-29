@@ -174,7 +174,15 @@ def ingest_document(file: UploadFile = File(...), db: Session = Depends(get_db))
         if len(data) > 20 * 1024 * 1024:
             raise HTTPException(413, "Document exceeds 20 MiB")
         doc = extract_document(file.filename or "unknown", data)
-        raw_key = f"documents/{doc['sha256']}{doc['extension']}"
+        raw_id = doc["sha256"]
+        raw_key = f"documents/{raw_id}{doc['extension']}"
+        used_local_ocr = bool(doc["requires_ocr"] and cfg.ocr == "tesseract")
+        if used_local_ocr:
+            from .local_ocr import ENGINE_VERSION, ocr_missing_pdf_pages
+            doc = ocr_missing_pdf_pages(data, doc)
+            # Retain prior raw-document metadata and avoid duplicate blank-page records.
+            doc["sha256"] = hashlib.sha256(
+                (raw_id + ":" + ENGINE_VERSION).encode()).hexdigest()
         if cfg.storage == "s3":
             remote_allowed()
             import boto3
@@ -195,7 +203,8 @@ def ingest_document(file: UploadFile = File(...), db: Session = Depends(get_db))
             original = str(path)
         result = DocumentRepository(db).save_document(doc, chunk_document(doc))
         return {**result, "filename": doc["filename"], "requires_ocr": doc["requires_ocr"],
-                "original": original, "storage_provider": cfg.storage}
+                "original": original, "storage_provider": cfg.storage,
+                "raw_sha256": raw_id, "ocr": "tesseract" if used_local_ocr else "not_required_or_not_run"}
     except HTTPException:
         raise
     except ValueError as exc:

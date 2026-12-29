@@ -1,0 +1,14 @@
+services:
+  api:
+    environment:
+      DOCUMIND_EMBEDDINGS: "ollama"
+      DOCUMIND_DIMENSIONS: "768"
+      DOCUMIND_GENERATION: "ollama"
+      DOCUMIND_OLLAMA_URL: "http://host.docker.internal:11434"
+      DOCUMIND_VECTORS: "local"
+      DOCUMIND_RERANK: "lexical"
+      DOCUMIND_STORAGE: "local"
+      DOCUMIND_OCR: "fixture"
+      DOCUMIND_TRACING: "NO"
+      DOCUMIND_VISION: "NO"
+      DOCUMIND_ALLOW_REMOTE_CALLS: "NO"

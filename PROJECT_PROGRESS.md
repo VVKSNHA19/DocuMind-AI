@@ -1,4 +1,4 @@
-﻿# DocuMind AI - Project Progress Tracker
+# DocuMind AI - Project Progress Tracker
 
 Developer: Vivek Sinha
 Started: 27 December 2026
@@ -276,4 +276,27 @@ Verification date: 27 December 2026
 - PostgreSQL and Redis integration pending
 
 Next batch: 2.7 - PostgreSQL and Redis integration
+
+
+## 29 December 2026 — local Ollama checkpoint and final patch
+Observed on the user's Windows computer: 80 baseline tests passed in 15.37 seconds; Docker API, dashboard, PostgreSQL and Redis started. Real Ollama question answering returned the correct fictional policy deadline (17 calendar days), with a valid source-reference check and 54,262.78 ms response latency. An unsupported hotel reimbursement question abstained and returned no citations. AWS account active Free; Titan and Nova foundation-model authorization NOT_AUTHORIZED despite available entitlement, agreement and region. No cloud inference success is claimed.
+Final patch introduces English Tesseract image and bounded scanned-PDF OCR, document filtering in dashboard, provider unit tests, Nomic-compatible Pinecone option, local verification and launch scripts. Verification of these changes on the user's Docker/Windows machine is pending; run final regression and synthetic benchmark, then record measured results. RAGAS, live AWS, Pinecone, Langfuse and GitHub Actions are pending unless separately verified. No AWS plan upgrade, ECR push or ECS deployment.
+
+## Final measured evaluation
+
+- Total automated tests: 91
+- Passed: 89
+- Failed: 0
+- Skipped: 2
+- Synthetic question answering checks: 4/4
+- Hybrid Hit@1: 100%
+- Hybrid Hit@3: 100%
+- Hybrid MRR@3: 1.0
+- Median answer latency: 7.83 seconds
+- Image OCR: Passed
+- Scanned PDF OCR: Passed
+- Unsupported question abstention: Passed
+
+Evaluation results are based on a small synthetic corpus,
+not a production-scale accuracy benchmark.
 
