@@ -1,20 +1,20 @@
-# DocuMind AI
+﻿# DocuMind AI
 Enterprise-style, local-first document intelligence and retrieval-augmented generation portfolio project by Vivek Sinha.
 
 ## Architecture
 ```mermaid
-flowchart TD
-    UI[Streamlit :8503] --> API[FastAPI :8002]
-    API --> OCR[PDF parsing / offline OCR]
-    OCR --> DB[(PostgreSQL documents and chunks)]
-    API --> Redis[(Redis metadata cache)]
-    DB --> RET[BM25 + semantic retrieval + RRF + lexical reranking]
-    Ollama[Nomic 768d / Qwen 2.5 3B] --> RET
-    RET --> GEN[Local generation with source references]
-    GEN --> UI
-    API -. optional authorized cloud .-> AWS[Bedrock / S3 / Textract]
-    RET -. optional approved index .-> PC[Pinecone]
-    API -. optional metadata tracing .-> LF[Langfuse]
+graph TD
+A["Streamlit"] --> B["FastAPI"]
+B --> C["Document OCR"]
+C --> D["PostgreSQL"]
+B --> E["Redis"]
+D --> F["Hybrid Retrieval"]
+H["Nomic 768D"] --> F
+F --> G["Ollama Qwen"]
+G --> I["Answer and Citations"]
+B -.-> J["Optional AWS Services"]
+F -.-> K["Optional Pinecone"]
+B -.-> L["Optional Langfuse"]
 ```
 
 ## Evidence and verification
@@ -63,4 +63,5 @@ Python, FastAPI, Streamlit, PostgreSQL, Redis, Ollama, Nomic, Qwen, BM25, RRF, T
 
 Evaluation results are based on a small synthetic corpus,
 not a production-scale accuracy benchmark.
+
 
